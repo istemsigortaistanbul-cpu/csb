@@ -1,0 +1,10 @@
+﻿*.yedek.html
+.agnes-e-hizmetler-yeni-ustune-yazilan.html
+Bu bilgisayar - Kısayol.lnk
+.agnes-tmp/
+.agnes-*
+supabase/
+fethiye.html
+node_modules/
+package.json
+package-lock.json

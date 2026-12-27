@@ -1,0 +1,178 @@
+{
+  "files": {
+    "d1b2a8d5-6fcb-4881-992b-9938c70bafc1": "input-ref-1-65ad09083cd1.webp",
+    "e80ad90a-8343-404a-add7-c9ff0f8926d4": "input-ref-1-e8742f7b407f.webp",
+    "97b00d86-6207-47dd-bf60-bfecbc4be186": "input-ref-2-3159e8eeef70.webp",
+    "54072b3c-39e6-4025-82e3-c760ee94e432": "input-ref-1-13211aade850.webp",
+    "d9daa1ea-8515-4133-8329-f25e41349e3d": "870306495_18636679003026730_3776954260874432038_n.jpg"
+  },
+  "format": "venice-studio-project",
+  "outputs": {
+    "docs": [
+      {
+        "kind": "image",
+        "media": {
+          "mimeType": "image/webp",
+          "size": 195.54,
+          "height": 1200,
+          "width": 896,
+          "filename": "input-ref-1-65ad09083cd1.webp"
+        },
+        "copiedFrom": {
+          "source": "studio-template",
+          "id": "8a5eadfd-9a12-560b-99c2-2711d2ef0cf7"
+        },
+        "op": "upload",
+        "projectId": "default-16dc9c9b-78dd-40f7-8a8f-46d4aaf6a796",
+        "title": "a full-length photo of you",
+        "visibility": "asset",
+        "status": "done",
+        "createdAtUnixTimestamp": 1798052890795,
+        "id": "d1b2a8d5-6fcb-4881-992b-9938c70bafc1",
+        "updatedAtUnixTimestamp": 1798052891582,
+        "favorite": false,
+        "inputs": [],
+        "titleSource": "auto"
+      },
+      {
+        "kind": "image",
+        "media": {
+          "mimeType": "image/webp",
+          "size": 197.22,
+          "height": 1200,
+          "width": 896,
+          "filename": "input-ref-1-e8742f7b407f.webp"
+        },
+        "copiedFrom": {
+          "source": "studio-template",
+          "id": "24e25120-27cf-5711-a22b-59d2a2c78e8d"
+        },
+        "op": "upload",
+        "projectId": "default-16dc9c9b-78dd-40f7-8a8f-46d4aaf6a796",
+        "title": "a full-length photo of you",
+        "visibility": "asset",
+        "status": "done",
+        "createdAtUnixTimestamp": 1798052897006,
+        "id": "e80ad90a-8343-404a-add7-c9ff0f8926d4",
+        "updatedAtUnixTimestamp": 1798052897403,
+        "favorite": false,
+        "inputs": [],
+        "titleSource": "auto"
+      },
+      {
+        "kind": "image",
+        "media": {
+          "mimeType": "image/webp",
+          "size": 268.59,
+          "height": 1200,
+          "width": 896,
+          "filename": "input-ref-2-3159e8eeef70.webp"
+        },
+        "copiedFrom": {
+          "source": "studio-template",
+          "id": "ac21b469-df54-5f41-8db0-a5000a4e5163"
+        },
+        "op": "upload",
+        "projectId": "default-16dc9c9b-78dd-40f7-8a8f-46d4aaf6a796",
+        "title": "a photo of your pet",
+        "visibility": "asset",
+        "status": "done",
+        "createdAtUnixTimestamp": 1798052897930,
+        "id": "97b00d86-6207-47dd-bf60-bfecbc4be186",
+        "updatedAtUnixTimestamp": 1798052898385,
+        "favorite": false,
+        "inputs": [],
+        "titleSource": "auto"
+      },
+      {
+        "kind": "image",
+        "media": {
+          "mimeType": "image/webp",
+          "size": 257.11,
+          "height": 1200,
+          "width": 896,
+          "filename": "input-ref-1-13211aade850.webp"
+        },
+        "copiedFrom": {
+          "source": "studio-template",
+          "id": "8b4e8a8a-e276-5bde-a306-a61d2e217cc1"
+        },
+        "op": "upload",
+        "projectId": "default-16dc9c9b-78dd-40f7-8a8f-46d4aaf6a796",
+        "title": "a product photo",
+        "visibility": "asset",
+        "status": "done",
+        "createdAtUnixTimestamp": 1798052966493,
+        "id": "54072b3c-39e6-4025-82e3-c760ee94e432",
+        "updatedAtUnixTimestamp": 1798052967337,
+        "favorite": false,
+        "inputs": [],
+        "titleSource": "auto"
+      },
+      {
+        "kind": "image",
+        "media": {
+          "mimeType": "image/jpeg",
+          "size": 105.79,
+          "height": 1080,
+          "width": 1080,
+          "filename": "870306495_18636679003026730_3776954260874432038_n.jpg"
+        },
+        "op": "upload",
+        "projectId": "default-16dc9c9b-78dd-40f7-8a8f-46d4aaf6a796",
+        "title": "870306495_18636679003026730_3776954260874432038_n",
+        "visibility": "feed",
+        "status": "done",
+        "createdAtUnixTimestamp": 1798137795674,
+        "id": "d9daa1ea-8515-4133-8329-f25e41349e3d",
+        "updatedAtUnixTimestamp": 1798137796578,
+        "favorite": false,
+        "inputs": [],
+        "titleSource": "auto"
+      }
+    ],
+    "schemaVersion": 11
+  },
+  "project": {
+    "docs": [
+      {
+        "name": "My Project",
+        "createdAtUnixTimestamp": 1797924367764,
+        "id": "default-16dc9c9b-78dd-40f7-8a8f-46d4aaf6a796",
+        "updatedAtUnixTimestamp": 1798144229850,
+        "references": [],
+        "storage": "app",
+        "composer": {
+          "mediaTab": "image",
+          "modelId": "kling-v4",
+          "prompts": {},
+          "settings": {
+            "audio": "on",
+            "duration": "6",
+            "resolution": "1080p",
+            "aspectRatio": "9:16",
+            "video.bitrateMode": "high"
+          },
+          "slots": [
+            {
+              "outputId": "54072b3c-39e6-4025-82e3-c760ee94e432",
+              "role": "ref",
+              "mediaTab": "video"
+            }
+          ],
+          "workflow": "keyframe"
+        }
+      }
+    ],
+    "schemaVersion": 3
+  },
+  "scenes": {
+    "docs": [],
+    "schemaVersion": 2
+  },
+  "timelines": {
+    "docs": [],
+    "schemaVersion": 0
+  },
+  "version": 1
+}

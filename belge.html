@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Hak Sahipliği Belgesi</title>
+<style>
+body{margin:0;padding:18px;background:#e6eaef;font-family:'Segoe UI',sans-serif}
+.arac{max-width:900px;margin:0 auto 12px;display:flex;justify-content:space-between}
+.arac a,.arac button{font-size:13px;font-weight:600;padding:9px 18px;border:1px solid #b6c2cf;background:#fff;color:#12314f;cursor:pointer;text-decoration:none}
+.arac button{background:#12314f;color:#fff}
+canvas{display:block;max-width:900px;width:100%;margin:0 auto;background:#fff;box-shadow:0 3px 20px rgba(12,30,52,.18)}
+@media print{body{background:#fff;padding:0}.arac{display:none}}
+</style>
+</head>
+<body>
+<div class="arac">
+  <a href="dogrulama.html">← Ana Sayfa</a>
+  <button onclick="window.print()">🖨️ Yazdır / PDF</button>
+</div>
+<canvas id="cv" width="1240" height="1754"></canvas>
+<script>
+function iki(n){return('0'+n).slice(-2)}
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+var K = {};
+try { K = JSON.parse(sessionStorage.getItem('evrak') || '{}'); } catch(e){}
+if (!K.tc) location.href = 'dogrulama.html';
+var takip = K.takip || '', kod = K.kod || '', d = new Date();
+var barkodNo='ME.2026.000150.'+kod;
+var damga=iki(d.getDate())+'.'+iki(d.getMonth()+1)+'.'+d.getFullYear()+' '+iki(d.getHours())+':'+iki(d.getMinutes())+':'+iki(d.getSeconds());
+var onayTarih=iki(d.getDate())+'.'+iki(d.getMonth()+1)+'.'+d.getFullYear();
+var dogNo='DVR-'+d.getFullYear()+iki(d.getMonth()+1)+iki(d.getDate())+'-'+Math.floor(100000+Math.random()*899999);
+function wrap(t,x,y,mw,lh){var k=t.split(' '),s='',n=0;for(var i=0;i<k.length;i++){var q=s+k[i]+' ';if(ctx.measureText(q).width>mw&&s){ctx.fillText(s.trim(),x,y+n*lh);s=k[i]+' ';n++}else s=q}if(s){ctx.fillText(s.trim(),x,y+n*lh);n++}return n}
+var logo=new Image(),muhur=new Image(),yuk=0;
+function hazir(){yuk++;if(yuk>=2)ciz()}
+logo.onload=hazir;muhur.onload=hazir;logo.onerror=hazir;muhur.onerror=hazir;
+logo.src='images/logo-bakanlik.png';muhur.src='images/muhur.svg';
+function ciz(){
+ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-30*Math.PI/180);ctx.font='bold 110px Georgia,serif';ctx.fillStyle='rgba(0,44,84,0.06)';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ONAYLI',0,0);ctx.restore();
+var M=56;
+ctx.font='bold 11px "Courier New",monospace';ctx.textAlign='left';ctx.fillStyle='#8a1220';ctx.fillText('SERİ: '+dogNo.slice(-6),M,32);
+ctx.textAlign='right';ctx.fillStyle='#12314f';ctx.fillText('KİŞİYE ÖZEL · HİZMETE ÖZEL',W-M,32);
+
+// Büyük logo
+ctx.drawImage(logo,M,40,200,200);
+
+// Antet
+ctx.textAlign='center';ctx.fillStyle='#000';
+ctx.font='bold 18px Georgia,serif';ctx.fillText('T.C.',W/2,78);
+ctx.font='bold 17px Georgia,serif';ctx.fillText((K.il||'').toUpperCase()+' VALİLİĞİ',W/2,102);
+ctx.font='bold 14px Georgia,serif';ctx.fillText('Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü',W/2,124);
+
+// Çizgi
+var y=255;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.lineWidth=1.6;ctx.strokeStyle='#000';ctx.stroke();
+
+// Sayı / Konu
+y=282;ctx.textAlign='left';ctx.font='14px Georgia,serif';ctx.fillText('Sayı : '+(K.sayi||''),M,y);
+ctx.textAlign='right';ctx.fillText('Tarih : '+(K.tarih||''),W-M,y);
+y=304;ctx.textAlign='left';ctx.fillText('Konu : Doğrudan kiralama / satın alma hak sahipliği',M,y);
+ctx.textAlign='right';ctx.fillText('İşlem No : '+takip.replace('2B-',''),W-M,y);
+
+// Başlık
+y=360;ctx.textAlign='center';ctx.font='bold 22px Georgia,serif';
+ctx.fillText('DOĞRUDAN KİRALAMA / SATIN ALMA',W/2,y);
+ctx.fillText('HAK SAHİPLİĞİ BELGESİ',W/2,y+28);
+ctx.beginPath();ctx.moveTo(W/2-220,y+42);ctx.lineTo(W/2+220,y+42);ctx.lineWidth=1.2;ctx.stroke();
+ctx.font='13px Georgia,serif';ctx.fillText('Belge Kodu: HSB-2026',W/2,y+64);
+
+// Açıklama
+y=450;ctx.textAlign='left';ctx.font='13px Georgia,serif';
+var acik='4706 sayılı Kanun kapsamında Hazine adına kayıtlı aşağıda nitelikleri belirtilen taşınmaz bakımından, ilgili yönetmelik hükümleri uyarınca doğrudan kiralama / satın alma hakkına sahip olduğu tespit edilen hak sahibine ilişkin belge iş bu düzenlenmiştir.';
+var s1=wrap(acik,M,y,W-2*M,20);y+=s1*20+22;
+
+// Barkod
+var bh=78;ctx.strokeStyle='#000';ctx.lineWidth=1.2;ctx.strokeRect(M,y,W-2*M,bh);
+var bx=M+16,by=y+12,bw=(W-2*M)-270,hh=36,hsh=5381;
+for(var i=0;i<barkodNo.length;i++)hsh=((hsh*33)^barkodNo.charCodeAt(i))>>>0;
+var xx=bx;ctx.fillStyle='#000';
+while(xx<bx+bw-2){hsh=(hsh*1103515245+12345)>>>0;var ww=1+(hsh%4),gap=1+((hsh>>4)%3);if(xx+ww>bx+bw)break;ctx.fillRect(xx,by,ww,hh);xx+=ww+gap}
+ctx.font='11px "Courier New",monospace';ctx.textAlign='center';ctx.fillText(barkodNo,bx+bw/2,by+hh+16);
+ctx.beginPath();ctx.moveTo(W-M-255,y+8);ctx.lineTo(W-M-255,y+bh-8);ctx.stroke();
+ctx.textAlign='center';ctx.font='bold 11px "Segoe UI",sans-serif';ctx.fillStyle='#33475b';ctx.fillText('DOĞRULAMA KODU',W-M-128,y+28);
+ctx.font='bold 26px "Courier New",monospace';ctx.fillStyle='#000';ctx.fillText(kod,W-M-128,y+58);
+y+=bh+32;
+
+// 1. Bölüm
+ctx.textAlign='left';ctx.font='bold 15px Georgia,serif';ctx.fillText('1. HAK SAHİBİNE İLİŞKİN BİLGİLER',M,y);y+=10;
+ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=24;
+ctx.strokeStyle='#000';ctx.strokeRect(M,y,130,160);ctx.fillStyle='#e8edf2';ctx.fillRect(M+1,y+1,128,158);ctx.fillStyle='#b6c4d2';
+ctx.beginPath();ctx.arc(M+65,y+54,26,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.moveTo(M+18,y+156);ctx.quadraticCurveTo(M+65,y+94,M+112,y+156);ctx.closePath();ctx.fill();
+var bx2=M+158,labelW=275;
+var rows=[['Adı Soyadı',K.ad],['T.C. Numarası / Vergi Kimlik Numarası',K.tc],['Telefon Numarası',K.tel],['Adres',K.adres],['Belge Niteliği','Hak sahipliği tespiti']];
+var ly=y+16;
+rows.forEach(function(r){ctx.font='bold 13px Georgia,serif';ctx.fillStyle='#000';ctx.fillText(r[0],bx2,ly);ctx.font='13px Georgia,serif';var sat=wrap(': '+r[1],bx2+labelW,ly,W-M-(bx2+labelW),19);ly+=(sat>1?sat*19:19)+11});
+y+=Math.max(160,ly-y)+26;
+
+// 2. Bölüm
+ctx.font='bold 15px Georgia,serif';ctx.fillText('2. TAŞINMAZA İLİŞKİN BİLGİLER',M,y);y+=10;
+ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=24;
+var tas=[['İl',K.il],['İlçe',K.ilce],['Mahalle / Köy',K.mahalle],['Mevkii',K.mevkii],['Pafta No / Cilt No',K.pafta],['Ada Numarası',K.ada],['Parsel Numarası',K.parsel],['Yüzölçümü',K.yuzolcumu],['Satılan / Kiralanan Yüzölçümü',K.satilan],['Hazine Payı',K.hazine_payi],['Cinsi',K.cinsi],['Sınırları',K.sinirlari]];
+tas.forEach(function(r){ctx.font='bold 13px Georgia,serif';ctx.fillText(r[0],M,y);ctx.font='13px Georgia,serif';var sat=wrap(': '+r[1],M+labelW,y,W-2*M-labelW,19);y+=(sat>1?sat*19:19)+9});
+y+=16;
+
+// 3. Bölüm
+ctx.font='bold 15px Georgia,serif';ctx.fillText('3. BEDEL VE İPOTEK BİLGİLERİ',M,y);y+=10;
+ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=24;
+[['Satış / Kiralama Bedeli (Rayiç)',K.rayic],['Kalan Tutar',K.kalan],['Varsa Hazine Lehine Konulacak İpotek Bedeli',K.ipotek]].forEach(function(r){ctx.font='bold 13px Georgia,serif';ctx.fillText(r[0],M,y);ctx.font='13px Georgia,serif';ctx.fillText(': '+(r[1]||''),M+labelW,y);y+=24});
+y+=18;
+
+// 4. Bölüm
+ctx.font='bold 15px Georgia,serif';ctx.fillText('4. DAYANAK VE EKLER',M,y);y+=10;
+ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=24;
+ctx.font='12px Georgia,serif';
+ctx.fillText('Dayanak: Bu belge;',M,y);y+=19;
+ctx.fillText('1) 4706 sayılı Hazineye Ait Taşınmaz Malların Değerlendirilmesi ve Katma Değer Vergisi Kanununda Değişiklik Yapılması Hakkında Kanun,',M+10,y);y+=18;
+ctx.fillText('2) 2886 sayılı Devlet İhale Kanunu,',M+10,y);y+=18;
+ctx.fillText('3) Hazine Taşınmazlarının İdaresi Hakkında Yönetmelik ve ilgili diğer mevzuat hükümlerine',M+10,y);y+=18;
+ctx.fillText('dayanılarak düzenlenmiştir.',M,y);y+=25;
+ctx.fillText('Ekler: 1) Tapu kayıt örneği  2) Kimlik fotokopisi  3) Ödeme planı',M,y);y+=38;
+
+// İmzalar
+ctx.font='bold 13px Georgia,serif';ctx.fillText('HAK SAHİBİNİN İMZASI',M,y);
+ctx.font='13px Georgia,serif';ctx.fillText(K.ad,M,y+21);
+ctx.beginPath();ctx.moveTo(M,y+68);ctx.lineTo(M+220,y+68);ctx.stroke();
+ctx.textAlign='right';ctx.font='bold 13px Georgia,serif';ctx.fillText('ONAY İMZA',W-M,y);
+ctx.font='13px Georgia,serif';ctx.fillText(K.onay_ad,W-M,y+21);ctx.fillText('Çevre, Şehircilik ve İklim Değişikliği',W-M,y+40);ctx.fillText(K.onay_unvan,W-M,y+59);ctx.fillText('Sicil No: '+(K.onay_sicil||'—'),W-M,y+78);
+ctx.beginPath();ctx.moveTo(W-M-220,y+98);ctx.lineTo(W-M,y+98);ctx.stroke();
+ctx.font='bold 10px "Segoe UI",sans-serif';ctx.fillStyle='#12314f';ctx.fillText('E-İMZALI · 5070 S.K.',W-M,y+118);
+ctx.fillStyle='#000';
+ctx.drawImage(muhur,W-M-180,y+112,160,160);
+y+=285;
+
+// EBYS kutusu
+var kh=145;ctx.fillStyle='#f7f9fb';ctx.strokeStyle='#93a1ae';ctx.lineWidth=1;ctx.fillRect(M,y,W-2*M,kh);ctx.strokeRect(M,y,W-2*M,kh);
+ctx.fillStyle='#0d2841';ctx.font='bold 12px "Segoe UI",sans-serif';ctx.textAlign='left';ctx.fillText('ELEKTRONİK BELGE YÖNETİM SİSTEMİ (EBYS) DOĞRULAMA KAYDI',M+14,y+22);
+ctx.font='12px "Courier New",monospace';ctx.fillStyle='#26384a';
+var kv=[['Takip No',takip],['Doğrulama No',dogNo],['Doğrulama Zamanı',damga],['Onay Tarihi',onayTarih],['Kayıt Merkezi',(K.il||'').toUpperCase()+' / EBYS'],['Doğrulama Yöntemi','e-Devlet · Evrak Doğrulama']];
+kv.forEach(function(r,i){var yy=y+46+i*17;ctx.textAlign='left';ctx.fillText(r[0],M+14,yy);ctx.textAlign='right';ctx.fillText(r[1],W-M-14,yy)});
+y+=kh+30;
+ctx.textAlign='left';ctx.fillStyle='#000';ctx.font='12px Georgia,serif';
+ctx.fillText('Belge Doğrulama Adresi : https://www.turkiye.gov.tr/ebys-evrak-dogrulama',M,y);
+ctx.fillText('Barkod No : '+barkodNo,M,y+19);y+=36;
+ctx.fillStyle='#4a5a6a';ctx.font='italic 11px Georgia,serif';
+wrap('Bu belge 5070 sayılı Elektronik İmza Kanunu gereğince elektronik imza ile imzalanmıştır. Belgenin doğruluğu, doğrulama kodu ve T.C. Kimlik Numarası ile turkiye.gov.tr üzerinden teyit edilebilir. Belge üzerinde tahrifat yapılması hâlinde doğrulama geçersiz sayılır.',M,y,W-2*M,16);
+ctx.textAlign='center';ctx.fillStyle='#33475b';ctx.font='11px Georgia,serif';ctx.fillText('Sayfa 1 / 1',W/2,H-40);
+}
+</script>
+</body>
+</html>

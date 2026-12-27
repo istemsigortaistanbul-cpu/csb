@@ -1,0 +1,21 @@
+# Yedek dosyalari
+*.yedek.html
+.agnes-e-hizmetler-yeni-ustune-yazilan.html
+Bu bilgisayar - Kiyayol.lnk
+
+# Temp
+.agnes-tmp/
+.agnes-*
+
+# Supabase anahtarlari (asla public'e gitmez)
+supabase/.env
+supabase/keys.json
+
+# OS
+Thumbs.db
+.DS_Store
+node_modules/
+
+# Eger var ise
+vercel.json
+netlify.toml
