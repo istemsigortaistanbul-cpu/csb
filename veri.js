@@ -84,5 +84,33 @@ window.EVRAK = [
     onay_ad: "Yusuf SARIKAYA",
     onay_unvan: "Muğla İl Müdürü",
     onay_sicil: "—"
+  },
+  {
+    takip: "F-2B-002",
+    kod: "H7T4K2",
+    tc: "21698701970",
+    ad: "FATİH FETTAHLİGİL",
+    tel: "—",
+    adres: "—",
+    il: "Şanlıurfa",
+    ilce: "Karaköprü",
+    mahalle: "Günışığı",
+    mevkii: "Günışığı Mevkii",
+    pafta: "—",
+    ada: "0",
+    parsel: "73",
+    yuzolcumu: "648.750,00 m²",
+    satilan: "648.750,00 m²",
+    hazine_payi: "TAM",
+    cinsi: "Tarla / Hazine Arazisi",
+    sinirlari: "Şanlıurfa İli, Karaköprü İlçesi, Günışığı Mahallesi, 0 ada 73 parsel",
+    rayic: "—",
+    kalan: "—",
+    ipotek: "—",
+    sayi: "KEP-2027-00048213",
+    tarih: "22.01.2027",
+    onay_ad: "—",
+    onay_unvan: "—",
+    onay_sicil: "—"
   }
 ];
