@@ -19,3 +19,4 @@ node_modules/
 # Eger var ise
 vercel.json
 netlify.toml
+.vercel

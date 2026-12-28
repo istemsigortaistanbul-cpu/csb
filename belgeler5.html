@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belge Dosyası · 5 Resmi Evrak | EBYS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dfe3e8;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#1c2733;font-size:14px;line-height:1.5}
+.ust{background:#1e6fb8;color:#fff}
+.ust-ic{max-width:900px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ust h1{font-size:16px;font-weight:700}
+.ust a{color:#fff;font-size:12.5px;text-decoration:none;font-weight:600}
+.ust a:hover{text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:20px 18px 60px}
+.belirte{background:#fff;border:1px solid #d5dce4;border-radius:2px;padding:14px 18px;margin-bottom:22px}
+.belirte b{color:#005ea8}
+.belge{background:#fff;border:1px solid #d5dce4;border-radius:2px;overflow:hidden;margin-bottom:18px}
+.belge-baslik{background:#f7f9fb;border-bottom:1px solid #d5dce4;padding:10px 16px;font-size:13px;font-weight:700;color:#12314f;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.belge-baslik .no{font-family:"Courier New",monospace;font-size:11px;color:#4a5a6a;font-weight:400}
+.belge-govde iframe{display:block;width:100%;height:840px;border:0;background:#fff}
+@media print{.ust,.belirte{display:none}.belge{page-break-after:always}}
+</style>
+</head>
+<body>
+<div class="ust">
+  <div class="ust-ic">
+    <h1>Belge Dosyası · 5 Resmi Evrak</h1>
+    <a href="dogrulama.html">← Doğrulamaya Dön</a>
+  </div>
+</div>
+<main>
+  <div class="belirte"><b>Kayıt:</b> <span id="kayitAd">FATİH FETTAHLİGİL</span> · <span id="kayitKod">Kod: H7T4K2</span></div>
+
+  <div class="belge">
+    <div class="belge-baslik"><span>Belge 1 — Karaköprü Belge Seti (İhbarname · Kroki · Belirtme · Tapu · Hak Sahipliği)</span><span class="no">Şanlıurfa/Karaköprü · 0/73 · 5 sayfa</span></div>
+    <div class="belge-govde"><iframe src="karakopru_belge_seti.html" title="Karaköprü Belge Seti" loading="lazy"></iframe></div>
+  </div>
+
+  <div class="belge">
+    <div class="belge-baslik"><span>Belge 2 — Tespit Raporu · Beyanlar Tutanağı · Tebliğ Mazbatası</span><span class="no">12.01.2027 – 23.01.2027 · 3 sayfa</span></div>
+    <div class="belge-govde"><iframe src="karakopru_tespit_teblig.html" title="Tespit Raporu ve Tebliğ Mazbatası" loading="lazy"></iframe></div>
+  </div>
+
+  <div class="belge">
+    <div class="belge-baslik"><span>Belge 3 — Tebliğ Müzekkeresi</span><span class="no">E-37095184-400-5208096 · 22.01.2027</span></div>
+    <div class="belge-govde"><iframe src="muzekkere.html" title="Tebliğ Müzekkeresi" loading="lazy"></iframe></div>
+  </div>
+
+  <div class="belge">
+    <div class="belge-baslik"><span>Belge 4 — KEP Zarfı ve İletim Raporu</span><span class="no">KEP-2027-00048213 · 22.01.2027</span></div>
+    <div class="belge-govde"><iframe src="karakopru_kep_zarfi.html" title="KEP Zarfı" loading="lazy"></iframe></div>
+  </div>
+  <div class="belge">
+    <div class="belge-baslik"><span>Belge 5 — Muhasebe İşlem Fişi ve Tahsilat Makbuzu</span><span class="no">2027/19688 · 27.01.2027</span></div>
+    <div class="belge-govde"><iframe src="karakopru_makbuz.html" title="Tahsilat Makbuzu" loading="lazy"></iframe></div>
+  </div>
+</main>
+<script>
+(function(){try{var K=JSON.parse(sessionStorage.getItem('evrak')||'{}');if(K.ad)document.getElementById('kayitAd').textContent=K.ad+' (TC: '+(K.tc||'')+')';if(K.kod)document.getElementById('kayitKod').textContent='Kod: '+K.kod;}catch(e){}})();
+</script>
+</body>
+</html>
