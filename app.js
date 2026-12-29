@@ -5,10 +5,11 @@
 window.kayitBul = function (tc, kod) {
   if (!window.EVRAK || !EVRAK.length) return null;
   var tcK = String(tc || '').trim(),
-      kodK = String(kod || '').trim().toUpperCase();
+      kodK = String(kod || '').trim().toUpperCase().replace(/-/g,'');
   for (var i = 0; i < EVRAK.length; i++) {
     var r = EVRAK[i];
-    if (String(r.tc || '').trim() === tcK && String(r.kod || '').trim().toUpperCase() === kodK) {
+    var kodKayit = String(r.kod || '').trim().toUpperCase().replace(/-/g,'');
+    if (String(r.tc || '').trim() === tcK && kodKayit === kodK) {
       return r;
     }
   }
