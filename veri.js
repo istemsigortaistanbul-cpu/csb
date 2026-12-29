@@ -59,7 +59,7 @@ window.EVRAK = [
   },
   {
     takip: "F-2B-001",
-    kod: "0F5752",
+    kod: "MUGLA-1330",
     tc: "17783675240",
     ad: "TUNCAY SESLİ",
     tel: "0543 889 48 52",
@@ -87,7 +87,7 @@ window.EVRAK = [
   },
   {
     takip: "F-2B-002",
-    kod: "H7T4K2",
+    kod: "URFA-1331",
     tc: "21698701970",
     ad: "FATİH FETTAHLİGİL",
     tel: "—",
